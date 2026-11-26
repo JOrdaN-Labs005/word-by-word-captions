@@ -24,9 +24,9 @@ __version__ = "0.1.0"
 
 # name: (font, size as share of height, text colour, active word colour, outline, uppercase, active scale %)
 STYLES = {
-    "pop":      ("Arial Black", 0.052, "FFFFFF", "3CF9FB", 7, True, 112),   # yellow active word (BGR hex)
-    "clean":    ("Arial",       0.042, "FFFFFF", "3AB0FF", 4, False, 100),  # amber active word
-    "karaoke":  ("Arial",       0.044, "808080", "FFFFFF", 4, False, 100),  # grey words fill white
+    "pop":      ("Arial Black", 0.040, "FFFFFF", "3CF9FB", 7, True, 112),   # yellow active word (BGR hex)
+    "clean":    ("Arial",       0.036, "FFFFFF", "3AB0FF", 4, False, 100),  # amber active word
+    "karaoke":  ("Arial",       0.038, "808080", "FFFFFF", 4, False, 100),  # grey words fill white
     "subtitle": ("Arial",       0.036, "FFFFFF", "FFFFFF", 3, False, 100),  # plain, no highlight
 }
 
@@ -100,12 +100,12 @@ def build_ass(words, style="pop", width=1080, height=1920, max_words=3, position
 ScriptType: v4.00+
 PlayResX: {width}
 PlayResY: {height}
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Word,{font},{fs},&H00{primary},&H00{secondary},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},0,2,60,60,{margin_v},1
+Style: Word,{font},{fs},&H00{primary},&H00{secondary},&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,{outline},0,2,{round(width*0.08)},{round(width*0.08)},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
