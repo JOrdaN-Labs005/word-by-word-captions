@@ -1,0 +1,38 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install ffmpeg (with libass) and fonts
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-liberation
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Burn captions into a 9:16 test video
+        run: |
+          ffmpeg -hide_banner -loglevel error -f lavfi -i "color=c=0x1E1915:s=1080x1920:d=12:r=30" -f lavfi -i "sine=frequency=220:duration=12" -shortest -c:v libx264 -pix_fmt yuv420p -c:a aac talk.mp4
+          python wordcaps.py examples/sample.json --video talk.mp4 --burn out-pop.mp4 --srt out.srt
+          python wordcaps.py examples/sample.json --video talk.mp4 --style karaoke --burn out-karaoke.mp4 -o karaoke.ass
+          for f in out-pop.mp4 out-karaoke.mp4; do
+            ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of compact "$f"
+          done
+          ffmpeg -hide_banner -loglevel error -ss 1.0 -i out-pop.mp4 -frames:v 1 -vf scale=540:-1 frame-pop.png
+          ffmpeg -hide_banner -loglevel error -ss 1.0 -i out-karaoke.mp4 -frames:v 1 -vf scale=540:-1 frame-karaoke.png
+          python - <<'PY'
+          import subprocess
+          # the captioned frame must differ from the blank background: the words are really there
+          for p in ["frame-pop.png","frame-karaoke.png"]:
+              log = subprocess.run(["ffmpeg","-v","info","-i",p,"-vf","signalstats,metadata=print:key=lavfi.signalstats.YMAX","-f","null","-"],capture_output=True,text=True).stderr
+              ymax = max(float(l.split("=")[1]) for l in log.splitlines() if "YMAX=" in l)
+              print(p, "brightest pixel", ymax)
+              assert ymax > 200, p + ": no caption drawn"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            frame-*.png
+            out.srt

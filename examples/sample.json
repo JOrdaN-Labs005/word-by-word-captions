@@ -1,0 +1,148 @@
+{
+ "text": "Most people watch short videos with the sound off. So if your words are not on the screen, they are not in the video. Captions fix that.",
+ "segments": [
+  {
+   "id": 0,
+   "start": 0.4,
+   "end": 11.76,
+   "text": "Most people watch short videos with the sound off. So if your words are not on the screen, they are not in the video. Captions fix that.",
+   "words": [
+    {
+     "word": " Most",
+     "start": 0.4,
+     "end": 0.72
+    },
+    {
+     "word": " people",
+     "start": 0.78,
+     "end": 1.17
+    },
+    {
+     "word": " watch",
+     "start": 1.23,
+     "end": 1.58
+    },
+    {
+     "word": " short",
+     "start": 1.65,
+     "end": 2.0
+    },
+    {
+     "word": " videos",
+     "start": 2.06,
+     "end": 2.45
+    },
+    {
+     "word": " with",
+     "start": 2.51,
+     "end": 2.83
+    },
+    {
+     "word": " the",
+     "start": 2.89,
+     "end": 3.18
+    },
+    {
+     "word": " sound",
+     "start": 3.24,
+     "end": 3.59
+    },
+    {
+     "word": " off.",
+     "start": 3.65,
+     "end": 3.94
+    },
+    {
+     "word": " So",
+     "start": 4.39,
+     "end": 4.64
+    },
+    {
+     "word": " if",
+     "start": 4.7,
+     "end": 4.95
+    },
+    {
+     "word": " your",
+     "start": 5.0,
+     "end": 5.33
+    },
+    {
+     "word": " words",
+     "start": 5.38,
+     "end": 5.74
+    },
+    {
+     "word": " are",
+     "start": 5.8,
+     "end": 6.08
+    },
+    {
+     "word": " not",
+     "start": 6.14,
+     "end": 6.43
+    },
+    {
+     "word": " on",
+     "start": 6.49,
+     "end": 6.74
+    },
+    {
+     "word": " the",
+     "start": 6.8,
+     "end": 7.08
+    },
+    {
+     "word": " screen,",
+     "start": 7.14,
+     "end": 7.53
+    },
+    {
+     "word": " they",
+     "start": 7.59,
+     "end": 7.91
+    },
+    {
+     "word": " are",
+     "start": 7.97,
+     "end": 8.26
+    },
+    {
+     "word": " not",
+     "start": 8.32,
+     "end": 8.6
+    },
+    {
+     "word": " in",
+     "start": 8.66,
+     "end": 8.91
+    },
+    {
+     "word": " the",
+     "start": 8.97,
+     "end": 9.26
+    },
+    {
+     "word": " video.",
+     "start": 9.32,
+     "end": 9.68
+    },
+    {
+     "word": " Captions",
+     "start": 10.12,
+     "end": 10.59
+    },
+    {
+     "word": " fix",
+     "start": 10.64,
+     "end": 10.93
+    },
+    {
+     "word": " that.",
+     "start": 10.99,
+     "end": 11.31
+    }
+   ]
+  }
+ ]
+}
